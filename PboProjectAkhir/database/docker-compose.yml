@@ -1,0 +1,16 @@
+services:
+  hotel-mysql:
+    image: mysql:8.4
+    container_name: hotel-nusantara-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: hotel_nusantara
+    ports:
+      - "3306:3306"
+    volumes:
+      - hotel_mysql_data:/var/lib/mysql
+      - ./hotel_nusantara.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+
+volumes:
+  hotel_mysql_data:
