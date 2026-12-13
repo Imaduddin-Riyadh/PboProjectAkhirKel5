@@ -14,4 +14,9 @@ public class KamarStandard extends Kamar {
     public String getFasilitas() {
         return "AC, Wi-Fi, TV 32\", Single/Twin Bed";
     }
+
+    @Override
+    public String getKeteranganTarif(int jumlahMalam) {
+        return "Tarif standar";
+    }
 }

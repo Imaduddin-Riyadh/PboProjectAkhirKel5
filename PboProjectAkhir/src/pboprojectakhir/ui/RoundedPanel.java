@@ -4,12 +4,13 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Panel dengan sudut membulat (rounded card) ala desain Canva.
+ * Panel dengan sudut membulat dan opsional lubang gantung bergaya kartu catatan.
  */
 public class RoundedPanel extends JPanel {
     private final int radius;
     private Color bgColor;
     private Color borderColor;
+    private boolean punchHole;
 
     public RoundedPanel(int radius, Color bgColor) {
         this(radius, bgColor, null);
@@ -27,6 +28,16 @@ public class RoundedPanel extends JPanel {
         repaint();
     }
 
+    public void setBorderColor(Color borderColor) {
+        this.borderColor = borderColor;
+        repaint();
+    }
+
+    public void setPunchHole(boolean punchHole) {
+        this.punchHole = punchHole;
+        repaint();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
@@ -37,6 +48,13 @@ public class RoundedPanel extends JPanel {
             g2.setColor(borderColor);
             g2.setStroke(new BasicStroke(1.5f));
             g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, radius, radius);
+        }
+        if (punchHole && getWidth() > 48 && getHeight() > 48) {
+            g2.setColor(Theme.CANVAS_TAUPE);
+            g2.fillOval(18, 16, 18, 18);
+            g2.setColor(Theme.BORDER_SOFT);
+            g2.setStroke(new BasicStroke(1f));
+            g2.drawOval(18, 16, 18, 18);
         }
         g2.dispose();
         super.paintComponent(g);

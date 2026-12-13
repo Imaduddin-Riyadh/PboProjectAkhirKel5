@@ -1,7 +1,7 @@
 package pboprojectakhir.model;
 
 /**
- * Model tugas harian resepsionis untuk widget TODAY TASK di Dashboard.
+ * Item daftar tugas harian resepsionis pada panel Dashboard.
  */
 public class TugasHarian {
     private int id;

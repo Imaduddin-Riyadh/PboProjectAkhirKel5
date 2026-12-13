@@ -8,15 +8,16 @@ USE hotel_nusantara;
 CREATE TABLE IF NOT EXISTS users (
     id_user INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(100) NOT NULL,
-    nama_lengkap VARCHAR(100) NOT NULL
+    password VARCHAR(128) NOT NULL,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    role ENUM('ADMIN', 'RESEPSIONIS') NOT NULL DEFAULT 'ADMIN'
 );
 
 CREATE TABLE IF NOT EXISTS kamar (
     nomor_kamar VARCHAR(10) PRIMARY KEY,
     tipe ENUM('Standard', 'Deluxe', 'Suite') NOT NULL,
     harga_per_malam INT NOT NULL CHECK (harga_per_malam > 0),
-    status ENUM('Kosong', 'Terisi') NOT NULL DEFAULT 'Kosong'
+    status ENUM('Kosong', 'Terisi', 'Perlu Dibersihkan', 'Perbaikan') NOT NULL DEFAULT 'Kosong'
 );
 
 CREATE TABLE IF NOT EXISTS tamu (
@@ -51,9 +52,10 @@ CREATE TABLE IF NOT EXISTS catatan_shift (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Data awal (seed)
-INSERT IGNORE INTO users (username, password, nama_lengkap) VALUES
-('admin', 'admin123', 'Administrator Hotel');
+-- Data awal (seed): admin / admin123 (ADMIN), resepsionis / resepsionis123 (RESEPSIONIS)
+INSERT IGNORE INTO users (username, password, nama_lengkap, role) VALUES
+('admin', 'sha256$90964594473c2b731266edf2961f396c$33e762b3458a0e9efa030aeaefc03670ed4a6dbd7894daee25f8987b6b791fab', 'Administrator Hotel', 'ADMIN'),
+('resepsionis', 'sha256$4fb6f18d08867c25328006f82c386cb3$c490f4f31ddef488f66cb49f0ceb517d2616bebff74b3c3538b905147eaf2dde', 'Resepsionis Shift', 'RESEPSIONIS');
 
 INSERT IGNORE INTO kamar (nomor_kamar, tipe, harga_per_malam, status) VALUES
 ('101', 'Standard', 350000, 'Kosong'),

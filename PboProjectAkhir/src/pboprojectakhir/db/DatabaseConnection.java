@@ -9,7 +9,7 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 /**
- * Pengelola koneksi JDBC ke MySQL 8.x menggunakan konfigurasi db.properties.
+ * Mengelola koneksi JDBC ke MySQL 8.x menggunakan konfigurasi db.properties.
  */
 public final class DatabaseConnection {
     private static String host = "localhost";
@@ -28,6 +28,9 @@ public final class DatabaseConnection {
     private static void muatKonfigurasi() {
         File propFile = new File("db.properties");
         if (!propFile.exists()) {
+            propFile = new File("PboProjectAkhir/db.properties");
+        }
+        if (!propFile.exists()) {
             return;
         }
         Properties props = new Properties();
@@ -45,7 +48,8 @@ public final class DatabaseConnection {
 
     public static String getJdbcUrl() {
         return "jdbc:mysql://" + host + ":" + port + "/" + dbName
-                + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Makassar";
+                + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Makassar"
+                + "&connectTimeout=3000&socketTimeout=5000";
     }
 
     public static Connection getConnection() throws SQLException {
